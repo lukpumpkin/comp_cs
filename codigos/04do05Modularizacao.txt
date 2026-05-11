@@ -1,0 +1,61 @@
+namespace Exemplo{
+    class CaniveteSuico{
+        public static char ReturnConceito(double nota){
+            if(nota < 5){
+                return 'D';
+            } else if(nota < 7){
+                return 'C';
+            } else if(nota < 9){
+                return 'B';
+            } else {
+                return 'A';
+            }
+        }
+        public static bool TrueOrFalse(double numero){
+            if(numero > 0){
+                return true;
+            } else {
+                return false;
+            }
+        }
+
+        public static double CalcMDC(double a, double b){
+            while (b != 0){
+                double t = b;
+                b = a % b;
+                a = t;
+            }
+            return a;
+        }
+    }
+}
+
+
+using Exemplo;
+class Programa{
+    static void Main(string[] args){
+        double nota;
+        char Conceito;
+        Console.WriteLine("Digite a primeira nota: ");
+        nota = double.Parse(Console.ReadLine());
+        Conceito = CaniveteSuico.ReturnConceito(nota);
+        Console.WriteLine("O conceito é: " + Conceito);
+
+        double numero;
+        Console.WriteLine("Digite um número: ");
+        numero = double.Parse(Console.ReadLine());
+        if(CaniveteSuico.TrueOrFalse(numero)){
+            Console.WriteLine("O numero é positivo.");
+        } else {
+            Console.WriteLine("O numero é negativo ou zero.");
+        }
+
+        double a, b, mdc;
+        Console.WriteLine("Digite o primeiro número: ");
+        a = double.Parse(Console.ReadLine());
+        Console.WriteLine("Digite o segundo número: ");
+        b = double.Parse(Console.ReadLine());
+        mdc = CaniveteSuico.CalcMDC(a, b);
+        Console.WriteLine("O MDC é: " + mdc);
+    }
+}

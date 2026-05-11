@@ -1,0 +1,69 @@
+int nota = 0, MaiorNota = 0,reprovados = 0, SomaNotas = 0, Aprovados = 0, Media = 0 , TotalNotas = 0;
+Console.WriteLine("digite o valor da nota:");
+nota = int.Parse(Console.ReadLine());
+
+while(nota >= 0)
+{   
+    SomaNotas += nota;
+    TotalNotas++;
+    if(nota < 60)
+    {
+        reprovados++;
+    }
+    else
+    {
+        Aprovados++;
+    }
+    if(nota > MaiorNota)
+    {
+        MaiorNota = nota;
+    }
+
+    Media = SomaNotas / TotalNotas;
+    Console.WriteLine("digite o valor da nota:");
+    nota = int.Parse(Console.ReadLine());
+
+}
+Console.WriteLine($"A maior nota é: {MaiorNota}");
+Console.WriteLine($"A média das notas é: {Media}");
+Console.WriteLine($"O total de alunos aprovados é: {Aprovados}");
+Console.WriteLine($"O total de alunos reprovados é: {reprovados}");
+
+
+
+double Salario, MediaSalarioPopulaçao = 0, Filhos = 0, MaiorSalario = 0, ate2000 = 0, SomaSalarios = 0, ContarSalarios = 0,  Percentual2000 = 0, MediaFilhos = 0, Somafilhos = 0;
+
+Console.WriteLine("Digite o salário: ");
+Salario = double.Parse(Console.ReadLine());
+Console.WriteLine("Digite a quantidade de filhos: ");
+Filhos = double.Parse(Console.ReadLine());
+
+while(Salario >= 0){
+
+    if(Salario > MaiorSalario)
+        MaiorSalario = Salario;
+    
+    if(Salario < 2000)   
+        ate2000++;
+    
+    ContarSalarios++;
+    SomaSalarios += Salario;
+    MediaSalarioPopulaçao = SomaSalarios / ContarSalarios;
+
+    Percentual2000 = (ate2000 / ContarSalarios) * 100;
+
+    Somafilhos += Filhos;
+    MediaFilhos = Somafilhos / ContarSalarios;
+    
+    
+    Console.WriteLine("Digite o salário: ");
+    Salario = double.Parse(Console.ReadLine());
+    Console.WriteLine("Digite a quantidade de filhos: ");
+    Filhos = double.Parse(Console.ReadLine());
+}
+
+Console.WriteLine($"O maior salário é: {MaiorSalario:c}");    
+Console.WriteLine($"A media salarial da populaçao é: {MediaSalarioPopulaçao:c}");
+Console.WriteLine($"O percentual de pessoas com salário até 2000 é: {Percentual2000:f2}%");
+Console.WriteLine($"A média de filhos por pessoa é: {MediaFilhos}");
+
